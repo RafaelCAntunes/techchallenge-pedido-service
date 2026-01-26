@@ -41,15 +41,7 @@
 		<sonar.coverage.jacoco.xmlReportPaths>target/site/jacoco/jacoco.xml</sonar.coverage.jacoco.xmlReportPaths>
 
 		<sonar.coverage.exclusions>
-			**/*Application*
-			**/config/**
-			**/interfaces/**
-			**/infra/persistence/**
-			**/infra/external/**
-			**/cliente/**
-			**/produto/**
-			**/dto/**
-			**/domain/pedido/*Status*.class
+			**/*Application*, **/config/**, **/interfaces/**, **/infra/persistence/**, **/infra/external/**, **/cliente/**, **/produto/**, **/dto/**, **/domain/pedido/*Status*.class
 		</sonar.coverage.exclusions>
 
 	</properties>
