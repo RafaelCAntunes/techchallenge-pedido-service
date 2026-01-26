@@ -1,11 +1,11 @@
-resource "kubernetes_service" "app" {
+resource "kubernetes_service" "pedidos" {
   metadata {
-    name      = "techchallenge-service"
+    name = "pedidos-service"
   }
 
   spec {
     selector = {
-      app = "techchallenge-api"
+      app = "pedidos"
     }
 
     port {
@@ -16,4 +16,3 @@ resource "kubernetes_service" "app" {
     type = "LoadBalancer"
   }
 }
-

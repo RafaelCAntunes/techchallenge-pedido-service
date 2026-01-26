@@ -7,6 +7,7 @@ import com.techChallenge.application.pedido.*;
 import com.techChallenge.application.produto.*;
 import com.techChallenge.domain.cliente.ClienteRepositoryPort;
 import com.techChallenge.domain.pedido.PedidoRepositoryPort;
+import com.techChallenge.domain.pedido.ProducaoServicePort;
 import com.techChallenge.domain.produto.ProdutoRepositoryPort;
 import com.techChallenge.infra.external.pagamento.PagamentoHttpAdapter;
 import org.springframework.context.annotation.Bean;
@@ -80,6 +81,15 @@ public class UseCaseConfig {
     @Bean
     public ListarClientesUseCase listarClientesUseCase(ClienteRepositoryPort clienteRepositoryPort) {
         return new ListarClientesUseCase(clienteRepositoryPort);
+    }
+
+    // callback
+
+    @Bean
+    public ProcessarCallbackPagamentoUseCase processarCallbackPagamentoUseCase(
+            PedidoRepositoryPort pedidoRepository,
+            ProducaoServicePort producaoService) {
+        return new ProcessarCallbackPagamentoUseCase(pedidoRepository, producaoService);
     }
 
 
