@@ -31,7 +31,7 @@
 		<cucumber.version>7.14.0</cucumber.version>
 
 
-		<sonar.projectKey>rafaelcantunes_pedido-service</sonar.projectKey>
+		<sonar.projectKey>RafaelCAntunes_techchallenge-pedido-service</sonar.projectKey>
 		<sonar.organization>rafaelcantunes</sonar.organization>
 		<sonar.host.url>https://sonarcloud.io</sonar.host.url>
 		<sonar.sources>src/main/java</sonar.sources>
@@ -41,15 +41,7 @@
 		<sonar.coverage.jacoco.xmlReportPaths>target/site/jacoco/jacoco.xml</sonar.coverage.jacoco.xmlReportPaths>
 
 		<sonar.coverage.exclusions>
-			**/*Application*
-			**/config/**
-			**/interfaces/**
-			**/infra/persistence/**
-			**/infra/external/**
-			**/cliente/**
-			**/produto/**
-			**/dto/**
-			**/domain/pedido/*Status*.class
+			**/*Application*, **/config/**, **/interfaces/**, **/infra/persistence/**, **/infra/external/**, **/cliente/**, **/produto/**, **/dto/**, **/domain/pedido/*Status*.class
 		</sonar.coverage.exclusions>
 
 	</properties>
