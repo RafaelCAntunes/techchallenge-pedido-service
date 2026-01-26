@@ -1,9 +1,6 @@
 package com.techChallenge.application.pedido;
 
-import com.techChallenge.domain.pedido.PagamentoStatus;
-import com.techChallenge.domain.pedido.Pedido;
-import com.techChallenge.domain.pedido.PedidoRepositoryPort;
-import com.techChallenge.domain.pedido.ProducaoServicePort;
+import com.techChallenge.domain.pedido.*;
 
 public class ProcessarCallbackPagamentoUseCase {
     private final PedidoRepositoryPort pedidoRepository;
@@ -22,13 +19,19 @@ public class ProcessarCallbackPagamentoUseCase {
                 .orElseThrow(() -> new IllegalArgumentException(
                         "Pedido não encontrado: " + pedidoId));
 
+        // Se pagamento foi aprovado, iniciar produção, se foi recusado atualiza status para cancelado
+        if (novoStatus == PagamentoStatus.APROVADO) {
+            producaoService.iniciarProducao(pedido);
+        }else if( novoStatus == PagamentoStatus.RECUSADO){
+            pedido.atualizarStatus(StatusPedido.CANCELADO);
+        }
+
         pedido.atualizarPagamento(novoStatus);
         pedidoRepository.salvar(pedido);
 
 
-        // Se pagamento foi aprovado, iniciar produção
-        if (novoStatus == PagamentoStatus.APROVADO) {
-            producaoService.iniciarProducao(pedido);
-        }
+
+
+
     }
 }

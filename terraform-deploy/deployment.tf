@@ -1,8 +1,8 @@
 resource "kubernetes_deployment" "app" {
   metadata {
-    name      = "techchallenge-api"
+    name      = "pedidos"
     labels = {
-      app = "techchallenge-api"
+      app = "pedidos"
     }
   }
 
@@ -11,21 +11,21 @@ resource "kubernetes_deployment" "app" {
 
     selector {
       match_labels = {
-        app = "techchallenge-api"
+        app = "pedidos"
       }
     }
 
     template {
       metadata {
         labels = {
-          app = "techchallenge-api"
+          app = "pedidos"
         }
       }
 
       spec {
         container {
-          name  = "techchallenge-api"
-          image = "165835313479.dkr.ecr.us-east-1.amazonaws.com/techchallenge_lanchonete:latest"
+          name  = "pedidos"
+          image = "165835313479.dkr.ecr.us-east-1.amazonaws.com/techchallenge_lanchonete-pedido:latest"
 
           port {
             container_port = 8080
@@ -85,6 +85,17 @@ resource "kubernetes_deployment" "app" {
             name  = "SPRING_JPA_PROPERTIES_HIBERNATE_DIALECT"
             value = "org.hibernate.dialect.MySQLDialect"
           }
+          //URL dos outros MS
+          env {
+            name  = "PAGAMENTO_SERVICE_URL"
+            value = "http://pagamento-service:8080"
+          }
+
+          env {
+            name  = "PRODUCAO_SERVICE_URL"
+            value = "http://producao-service:8080"
+          }
+
 
           resources {
             limits = {

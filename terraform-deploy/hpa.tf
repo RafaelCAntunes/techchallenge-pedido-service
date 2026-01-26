@@ -1,6 +1,6 @@
 resource "kubernetes_horizontal_pod_autoscaler_v2" "app" {
   metadata {
-    name      = "techchallenge-hpa"
+    name      = "pedidos-hpa"
   }
 
   spec {

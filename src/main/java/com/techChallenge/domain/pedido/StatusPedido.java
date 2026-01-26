@@ -3,11 +3,9 @@ package com.techChallenge.domain.pedido;
 public enum StatusPedido {
     PRONTO(1),
     EM_PREPARO(2),
-    PAGO(3),
-    AGUARDANDO_PAGAMENTO(4),
-    RECEBIDO(5),
-    FINALIZADO(6),
-    CANCELADO(7);
+    RECEBIDO(3),
+    FINALIZADO(4),
+    CANCELADO(5);
 
     private final int prioridade;
 
