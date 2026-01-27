@@ -16,7 +16,7 @@ terraform {
     organization = "techchallenge-lanchonete"
 
     workspaces {
-      name = "techchallenge-app-deploy"
+      name = "techchallenge-pedido-service"
     }
   }
 }
@@ -25,6 +25,29 @@ terraform {
 provider "aws" {
   region = var.aws_region
 }
+
+data "terraform_remote_state" "pagamento" {
+  backend = "remote"
+
+  config = {
+    organization = "techchallenge-lanchonete"
+    workspaces = {
+      name = "techchallenge-pagamento-service"
+    }
+  }
+}
+
+data "terraform_remote_state" "producao" {
+  backend = "remote"
+
+  config = {
+    organization = "techchallenge-lanchonete"
+    workspaces = {
+      name = "techchallenge-producao-service"
+    }
+  }
+}
+
 
 data "terraform_remote_state" "eks" {
   backend = "remote"
