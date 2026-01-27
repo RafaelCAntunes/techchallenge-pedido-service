@@ -88,12 +88,12 @@ resource "kubernetes_deployment" "app" {
           //URL dos outros MS
           env {
             name  = "PAGAMENTO_SERVICE_URL"
-            value = data.terraform_remote_state.pagamento.outputs.service_hostname
+            value = "http://pagamento-service:8080"
           }
 
           env {
             name  = "PRODUCAO_SERVICE_URL"
-            value = data.terraform_remote_state.producao.outputs.service_hostname
+            value = "http://producao-service:8080"
           }
 
 
