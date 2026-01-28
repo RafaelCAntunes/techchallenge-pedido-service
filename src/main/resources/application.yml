@@ -35,6 +35,6 @@ spring:
 
   services:
     pagamento:
-      url: ${PAGAMENTO_SERVICE_URL:http://pagamento-service:8080}
+      url: ${SERVICES_PAGAMENTO_URL:http://pagamento-service:8080}
     producao:
-      url: ${PRODUCAO_SERVICE_URL:http://producao-service:8080}
+      url: ${SERVICES_PRODUCAO_URL:http://producao-service:8080}
