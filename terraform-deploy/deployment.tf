@@ -87,12 +87,12 @@ resource "kubernetes_deployment" "app" {
           }
           //URL dos outros MS
           env {
-            name  = "PAGAMENTO_SERVICE_URL"
+            name  = "SERVICES_PAGAMENTO_URL"
             value = "http://pagamento-service:8080"
           }
 
           env {
-            name  = "PRODUCAO_SERVICE_URL"
+            name  = "SERVICES_PRODUCAO_URL"
             value = "http://producao-service:8080"
           }
 
